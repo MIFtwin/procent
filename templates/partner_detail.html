@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Информация о партнере: {{ partner.name }}</h2>
+
+<div class="partner-info">
+    <p><strong>Тип:</strong> {{ partner.partner_type }}</p>
+    <p><strong>Директор:</strong> {{ partner.director }}</p>
+    <p><strong>Телефон:</strong> {{ partner.phone }}</p>
+    <p><strong>Рейтинг:</strong> {{ partner.rating }}/10</p>
+    <p><strong>Общий объем продаж:</strong> {{ "%.2f"|format(partner.total_sales) }} ₽</p>
+    <p><strong>Текущая скидка:</strong> {{ partner.discount }}%</p>
+    <p><strong>Дата добавления:</strong> {{ partner.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+</div>
+
+<h3>Добавить продажи</h3>
+<form method="POST" action="{{ url_for('update_sales', id=partner.id) }}">
+    <div class="form-group">
+        <label for="sales_to_add">Сумма продаж для добавления (₽):</label>
+        <input type="number" id="sales_to_add" name="sales_to_add" step="0.01" min="0" required>
+    </div>
+    <button type="submit" class="btn btn-success">Добавить продажи</button>
+</form>
+
+<div class="discount-info">
+    <h3>Информация о скидках:</h3>
+    <ul>
+        <li>До 10,000 ₽: 0% скидка</li>
+        <li>От 10,000 ₽ до 50,000 ₽: 5% скидка</li>
+        <li>От 50,000 ₽ до 300,000 ₽: 10% скидка</li>
+        <li>Более 300,000 ₽: 15% скидка</li>
+    </ul>
+    <p>Следующий порог: 
+        {% if partner.total_sales < 10000 %}
+            {{ 10000 - partner.total_sales }} ₽ до 5% скидки
+        {% elif partner.total_sales < 50000 %}
+            {{ 50000 - partner.total_sales }} ₽ до 10% скидки
+        {% elif partner.total_sales < 300000 %}
+            {{ 300000 - partner.total_sales }} ₽ до 15% скидки
+        {% else %}
+            Максимальная скидка достигнута
+        {% endif %}
+    </p>
+</div>
+
+<a href="{{ url_for('index') }}" class="btn">Назад к списку</a>
+<a href="{{ url_for('edit_partner', id=partner.id) }}" class="btn btn-warning">Редактировать</a>
+{% endblock %}

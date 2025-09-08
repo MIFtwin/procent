@@ -1,0 +1,33 @@
+pip install Flask
+pip install Flask-SQLAlchemy
+pip install Flask-Migrate
+pip install Werkzeug
+pip install PyJWT
+
+python app.py
+
+python -m venv venv
+
+venv/scripts/activate
+
+templates  static/style.css
+
+partner_management_system/
+│
+├── app.py                      # Основное приложение Flask
+├── models.py                   # Модели базы данных
+├── create_sample_data.py       # Скрипт для создания тестовых данных
+├── requirements.txt            # Зависимости проекта
+│
+├── static/
+│   └── style.css              # Стили CSS
+│
+├── templates/                  # Шаблоны HTML
+│   ├── base.html              # Базовый шаблон
+│   ├── index.html             # Главная страница со списком партнеров
+│   ├── add_partner.html       # Форма добавления партнера
+│   ├── edit_partner.html      # Форма редактирования партнера
+│   └── partner_detail.html    # Детальная информация о партнере
+│
+└── instance/
+    └── partners.db            # Файл базы данных SQLite (создается автоматически)
